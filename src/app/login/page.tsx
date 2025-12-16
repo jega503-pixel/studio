@@ -36,6 +36,7 @@ export default function LoginPage() {
         }
 
         try {
+            // The API URL to search in the 'usuaris' sheet
             const response = await fetch(`https://sheetdb.io/api/v1/ou7t1agnjzvh7/search?usuari=${encodeURIComponent(usuari)}&password=${encodeURIComponent(password)}&sheet=usuaris`);
             
             if (!response.ok) {
@@ -46,9 +47,9 @@ export default function LoginPage() {
 
             if (data.length > 0) {
                 const user = data[0];
-                // Guardar dades a localStorage
+                // Save user data (nom and empresa) to localStorage
                 localStorage.setItem('user', JSON.stringify({ name: user.nom, company: user.empresa }));
-                window.dispatchEvent(new Event('local-storage'));
+                window.dispatchEvent(new Event('local-storage')); // Notify other components of the change
                 router.push('/dashboard');
             } else {
                 setError('Dades incorrectes. Si us plau, verifica les teves credencials.');
