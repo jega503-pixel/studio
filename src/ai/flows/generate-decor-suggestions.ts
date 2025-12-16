@@ -1,5 +1,4 @@
 // src/ai/flows/generate-decor-suggestions.ts
-'use server';
 
 /**
  * @fileOverview AI-powered decor suggestions flow.
