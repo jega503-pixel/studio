@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -13,14 +14,50 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Loader2 } from "lucide-react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 export default function LoginPage() {
     const router = useRouter();
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
 
-    const handleLogin = (e: React.FormEvent) => {
+    const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
-        // Simulate login and redirect
-        router.push('/');
+        setIsLoading(true);
+        setError('');
+
+        if (!email || !password) {
+            setError('Usuari i contrasenya són obligatoris.');
+            setIsLoading(false);
+            return;
+        }
+
+        try {
+            const response = await fetch(`https://sheetdb.io/api/v1/ou7t1agnjzvh7/search?email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}&sheet=usuaris`);
+            
+            if (!response.ok) {
+                throw new Error('Error en la connexió amb el servidor.');
+            }
+
+            const data = await response.json();
+
+            if (data.length > 0) {
+                const user = data[0];
+                // Guardar dades a localStorage
+                localStorage.setItem('user', JSON.stringify({ name: user.nombre, company: user.empresa }));
+                router.push('/dashboard');
+            } else {
+                setError('Dades incorrectes. Si us plau, verifica les teves credencials.');
+            }
+        } catch (err) {
+            setError('Ha sorgit un problema. Intenta-ho de nou més tard.');
+            console.error(err);
+        } finally {
+            setIsLoading(false);
+        }
     }
 
   return (
@@ -29,23 +66,30 @@ export default function LoginPage() {
         <Card>
           <form onSubmit={handleLogin}>
             <CardHeader className="text-center">
-              <CardTitle className="font-headline text-3xl">Iniciar Sesión</CardTitle>
+              <CardTitle className="font-headline text-3xl">Iniciar Sessió</CardTitle>
               <CardDescription>
-                Accede a tu cuenta para continuar.
+                Accedeix al teu compte per continuar.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
+              {error && (
+                <Alert variant="destructive">
+                  <AlertDescription>{error}</AlertDescription>
+                </Alert>
+              )}
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" placeholder="tu@email.com" required />
+                <Input id="email" type="email" placeholder="tu@email.com" required value={email} onChange={(e) => setEmail(e.target.value)} />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="password">Contraseña</Label>
-                <Input id="password" type="password" required />
+                <Label htmlFor="password">Contrasenya</Label>
+                <Input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
               </div>
             </CardContent>
             <CardFooter className="flex flex-col gap-4">
-              <Button className="w-full" type="submit">Iniciar Sesión</Button>
+              <Button className="w-full" type="submit" disabled={isLoading}>
+                {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Entrar'}
+              </Button>
               <div className="text-center text-sm">
                 ¿No tienes una cuenta?{' '}
                 <Link href="/register" className="underline">
