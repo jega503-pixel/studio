@@ -118,17 +118,16 @@ export default function Header() {
               <span className="sr-only">Iniciar Sesión</span>
             </Button>
             
-            <CartSheet open={isCartOpen} onOpenChange={setCartOpen}>
-              <Button variant="ghost" size="icon" className="relative" onClick={() => setCartOpen(true)}>
-                <ShoppingCart className="h-5 w-5" />
-                {cartItemCount > 0 && (
-                  <Badge variant="destructive" className="absolute top-0 right-0 h-4 w-4 justify-center p-0 text-xs">
-                    {cartItemCount}
-                  </Badge>
-                )}
-                <span className="sr-only">Shopping Cart</span>
-              </Button>
-            </CartSheet>
+            <Button variant="ghost" size="icon" className="relative" onClick={() => setCartOpen(true)}>
+              <ShoppingCart className="h-5 w-5" />
+              {cartItemCount > 0 && (
+                <Badge variant="destructive" className="absolute top-0 right-0 h-4 w-4 justify-center p-0 text-xs">
+                  {cartItemCount}
+                </Badge>
+              )}
+              <span className="sr-only">Shopping Cart</span>
+            </Button>
+            <CartSheet open={isCartOpen} onOpenChange={setCartOpen} />
           </div>
         </div>
       </div>
