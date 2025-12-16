@@ -16,9 +16,9 @@ import {
 import { useState } from 'react';
 
 const navLinks = [
-  { href: '/', label: 'Home' },
+  { href: '/', label: 'Inicio' },
   { href: '/wishlist', label: 'Wishlist' },
-  { href: '/decor-assist', label: 'Decor Assistant' },
+  { href: '/decor-assist', label: 'Asistente' },
 ];
 
 export default function Header() {

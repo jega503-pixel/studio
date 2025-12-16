@@ -17,9 +17,9 @@ export default function Footer() {
           <div>
             <h3 className="font-headline text-lg mb-4">Navegación</h3>
             <ul className="space-y-2">
-              <li><Link href="/" className="hover:text-primary transition-colors">Home</Link></li>
+              <li><Link href="/" className="hover:text-primary transition-colors">Inicio</Link></li>
               <li><Link href="/wishlist" className="hover:text-primary transition-colors">Wishlist</Link></li>
-              <li><Link href="/decor-assist" className="hover:text-primary transition-colors">Decor Assistant</Link></li>
+              <li><Link href="/decor-assist" className="hover:text-primary transition-colors">Asistente</Link></li>
             </ul>
           </div>
           <div>
