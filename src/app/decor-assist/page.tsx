@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { generateDecorSuggestions } from "@/ai/flows/generate-decor-suggestions";
+import type { GenerateDecorSuggestionsOutput } from "@/ai/flows/generate-decor-suggestions";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -57,7 +57,17 @@ export default function DecorAssistPage() {
     setIsLoading(true);
     setSuggestions("");
     try {
-      const result = await generateDecorSuggestions(data);
+      const response = await fetch('/api/generate-decor-suggestions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        throw new Error('La respuesta de la red no fue correcta');
+      }
+
+      const result: GenerateDecorSuggestionsOutput = await response.json();
       setSuggestions(result.suggestions);
     } catch (error) {
       console.error("Error generating suggestions:", error);

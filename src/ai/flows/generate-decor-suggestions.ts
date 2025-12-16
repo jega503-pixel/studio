@@ -37,12 +37,6 @@ export type GenerateDecorSuggestionsOutput = z.infer<
   typeof GenerateDecorSuggestionsOutputSchema
 >;
 
-export async function generateDecorSuggestions(
-  input: GenerateDecorSuggestionsInput
-): Promise<GenerateDecorSuggestionsOutput> {
-  return generateDecorSuggestionsFlow(input);
-}
-
 const prompt = ai.definePrompt({
   name: 'generateDecorSuggestionsPrompt',
   input: {schema: GenerateDecorSuggestionsInputSchema},
@@ -66,3 +60,10 @@ const generateDecorSuggestionsFlow = ai.defineFlow(
     return output!;
   }
 );
+
+export async function generateDecorSuggestions(
+  input: GenerateDecorSuggestionsInput
+): Promise<GenerateDecorSuggestionsOutput> {
+  const result = await generateDecorSuggestionsFlow(input);
+  return result;
+}
