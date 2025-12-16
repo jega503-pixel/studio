@@ -15,7 +15,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   Form,
   FormControl,
@@ -26,10 +25,11 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
-import { useWishlist } from "@/context/wishlist-context";
 import { Wand2, Loader2 } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import Markdown from 'react-markdown';
+import { useCart } from "@/context/cart-context";
+import { Checkbox } from "@/components/ui/checkbox";
 
 const FormSchema = z.object({
   productSelections: z.array(z.string()).refine((value) => value.some((item) => item), {
@@ -41,7 +41,7 @@ const FormSchema = z.object({
 });
 
 export default function DecorAssistPage() {
-  const { wishlistItems } = useWishlist();
+  const { cartItems } = useCart();
   const [suggestions, setSuggestions] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
@@ -72,7 +72,7 @@ export default function DecorAssistPage() {
       <div className="text-center">
         <h1 className="font-headline text-3xl md:text-4xl lg:text-5xl">Asistente de Decoración IA</h1>
         <p className="mt-4 max-w-2xl mx-auto text-muted-foreground">
-          ¿No estás seguro de cómo combinar tus piezas favoritas? Selecciona productos de tu wishlist y cuéntanos sobre tu espacio. Nuestra IA creará sugerencias de decoración personalizadas para ti.
+          ¿No estás seguro de cómo combinar tus piezas favoritas? Selecciona productos de tu carrito y cuéntanos sobre tu espacio. Nuestra IA creará sugerencias de decoración personalizadas para ti.
         </p>
       </div>
 
@@ -91,40 +91,40 @@ export default function DecorAssistPage() {
                   render={() => (
                     <FormItem>
                       <div className="mb-4">
-                        <FormLabel className="text-base">Productos de tu Wishlist</FormLabel>
+                        <FormLabel className="text-base">Productos de tu Carrito</FormLabel>
                         <FormDescription>
                           Selecciona los productos para los que quieres sugerencias.
                         </FormDescription>
                       </div>
-                      {wishlistItems.length > 0 ? (
+                      {cartItems.length > 0 ? (
                         <ScrollArea className="h-48 rounded-md border p-4">
-                          {wishlistItems.map((item) => (
+                          {cartItems.map((item) => (
                             <FormField
-                              key={item.id}
+                              key={item.product.id}
                               control={form.control}
                               name="productSelections"
                               render={({ field }) => {
                                 return (
                                   <FormItem
-                                    key={item.id}
+                                    key={item.product.id}
                                     className="flex flex-row items-start space-x-3 space-y-0"
                                   >
                                     <FormControl>
                                       <Checkbox
-                                        checked={field.value?.includes(item.name)}
+                                        checked={field.value?.includes(item.product.name)}
                                         onCheckedChange={(checked) => {
                                           return checked
-                                            ? field.onChange([...field.value, item.name])
+                                            ? field.onChange([...field.value, item.product.name])
                                             : field.onChange(
                                                 field.value?.filter(
-                                                  (value) => value !== item.name
+                                                  (value) => value !== item.product.name
                                                 )
                                               );
                                         }}
                                       />
                                     </FormControl>
                                     <FormLabel className="font-normal">
-                                      {item.name}
+                                      {item.product.name}
                                     </FormLabel>
                                   </FormItem>
                                 );
@@ -133,7 +133,7 @@ export default function DecorAssistPage() {
                           ))}
                         </ScrollArea>
                       ) : (
-                        <p className="text-sm text-muted-foreground">Tu wishlist está vacía. Añade productos para seleccionarlos aquí.</p>
+                        <p className="text-sm text-muted-foreground">Tu carrito está vacío. Añade productos para seleccionarlos aquí.</p>
                       )}
                       <FormMessage />
                     </FormItem>

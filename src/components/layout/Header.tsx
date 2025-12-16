@@ -1,11 +1,10 @@
 "use client";
 
 import Link from 'next/link';
-import { Heart, Menu, ShoppingCart } from 'lucide-react';
+import { Menu, ShoppingCart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useCart } from '@/context/cart-context';
-import { useWishlist } from '@/context/wishlist-context';
 import CartSheet from '@/components/cart/CartSheet';
 import Logo from './Logo';
 import {
@@ -17,13 +16,11 @@ import { useState } from 'react';
 
 const navLinks = [
   { href: '/', label: 'Inicio' },
-  { href: '/wishlist', label: 'Wishlist' },
   { href: '/decor-assist', label: 'Asistente' },
 ];
 
 export default function Header() {
   const { itemCount: cartItemCount } = useCart();
-  const { itemCount: wishlistItemCount } = useWishlist();
   const [isCartOpen, setCartOpen] = useState(false);
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -87,17 +84,6 @@ export default function Header() {
             {/* You can add a search bar here if needed */}
           </div>
           <div className="flex items-center">
-            <Button asChild variant="ghost" size="icon">
-              <Link href="/wishlist">
-                <Heart className="h-5 w-5" />
-                {wishlistItemCount > 0 && (
-                  <Badge variant="destructive" className="absolute top-0 right-0 h-4 w-4 justify-center p-0 text-xs">
-                    {wishlistItemCount}
-                  </Badge>
-                )}
-                <span className="sr-only">Wishlist</span>
-              </Link>
-            </Button>
             <CartSheet open={isCartOpen} onOpenChange={setCartOpen}>
               <Button variant="ghost" size="icon" className="relative" onClick={() => setCartOpen(true)}>
                 <ShoppingCart className="h-5 w-5" />
