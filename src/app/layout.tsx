@@ -8,7 +8,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
-  title: 'Casa Bella - Accesorios que transforman tu hogar',
+  title: 'Casabella - Accesorios que transforman tu hogar',
   description: 'Descubre nuestra colección de accesorios para el hogar y dale un toque único a tu espacio.',
 };
 

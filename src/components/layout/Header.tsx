@@ -34,7 +34,7 @@ export default function Header() {
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <Logo />
             <span className="hidden font-bold sm:inline-block font-headline text-lg">
-              Casa Bella
+              Casabella
             </span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
@@ -63,7 +63,7 @@ export default function Header() {
               <div className="p-4">
                 <Link href="/" className="mr-6 flex items-center space-x-2 mb-8" onClick={() => setMobileMenuOpen(false)}>
                   <Logo />
-                  <span className="font-bold font-headline text-lg">Casa Bella</span>
+                  <span className="font-bold font-headline text-lg">Casabella</span>
                 </Link>
                 <nav className="flex flex-col space-y-4">
                   {navLinks.map(link => (

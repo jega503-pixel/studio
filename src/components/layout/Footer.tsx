@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="flex flex-col items-start">
             <Link href="/" className="flex items-center space-x-2 mb-4">
               <Logo />
-              <span className="font-bold font-headline text-xl">Casa Bella</span>
+              <span className="font-bold font-headline text-xl">Casabella</span>
             </Link>
             <p className="text-sm">Accesorios que transforman tu hogar.</p>
           </div>
@@ -40,7 +40,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-8 pt-8 border-t border-border text-center text-sm">
-          <p>&copy; {new Date().getFullYear()} Casa Bella. Todos los derechos reservados.</p>
+          <p>&copy; {new Date().getFullYear()} Casabella. Todos los derechos reservados.</p>
         </div>
       </div>
     </footer>

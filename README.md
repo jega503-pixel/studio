@@ -1,6 +1,6 @@
-# Casa Bella
+# Casabella
 
-Welcome to Casa Bella, your destination for beautiful home accessories.
+Welcome to Casabella, your destination for beautiful home accessories.
 
 This is a Next.js application built with Firebase Studio, featuring:
 - A beautiful, modern product catalog
