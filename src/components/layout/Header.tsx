@@ -25,7 +25,7 @@ export default function Header() {
   const { itemCount: cartItemCount } = useCart();
   const [isCartOpen, setCartOpen] = useState(false);
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState<{name: string} | null>(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -38,16 +38,28 @@ export default function Header() {
     checkUser();
 
     // Escolta canvis en el localStorage
-    window.addEventListener('storage', checkUser);
+    const handleStorageChange = () => checkUser();
+    window.addEventListener('storage', handleStorageChange);
+    window.addEventListener('local-storage', handleStorageChange);
+
 
     // Neteja l'event listener quan el component es desmunta
     return () => {
-      window.removeEventListener('storage', checkUser);
+      window.removeEventListener('storage', handleStorageChange);
+      window.removeEventListener('local-storage', handleStorageChange);
     }
   }, []);
 
+  useEffect(() => {
+    if (user) {
+        localStorage.setItem('user', JSON.stringify(user));
+    } else {
+        localStorage.removeItem('user');
+    }
+    window.dispatchEvent(new Event('local-storage'));
+  }, [user]);
+
   const handleLogout = () => {
-    localStorage.removeItem('user');
     setUser(null);
     router.push('/login');
   };
@@ -81,9 +93,13 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
-             {user && (
+            {user ? (
               <Link href="/dashboard" className="transition-colors hover:text-primary">
                 Dashboard
+              </Link>
+            ) : (
+              <Link href="/login" className="transition-colors hover:text-primary">
+                Login
               </Link>
             )}
           </nav>
@@ -115,9 +131,13 @@ export default function Header() {
                       {link.label}
                     </Link>
                   ))}
-                  {user && (
+                  {user ? (
                     <Link href="/dashboard" className="text-lg transition-colors hover:text-primary" onClick={() => setMobileMenuOpen(false)}>
                       Dashboard
+                    </Link>
+                  ): (
+                    <Link href="/login" className="text-lg transition-colors hover:text-primary" onClick={() => setMobileMenuOpen(false)}>
+                      Login
                     </Link>
                   )}
                 </nav>
@@ -133,16 +153,17 @@ export default function Header() {
                 <span className="sr-only">Buscar</span>
             </Button>
 
-            <Button variant="ghost" size="icon" onClick={handleAuthAction}>
-              <User className="h-5 w-5" />
-              <span className="sr-only">{user ? 'Dashboard' : 'Iniciar Sesión'}</span>
-            </Button>
-
             {user && (
-              <Button variant="ghost" size="icon" onClick={handleLogout}>
-                <LogOut className="h-5 w-5" />
-                <span className="sr-only">Tancar Sessió</span>
-              </Button>
+              <>
+                <Button variant="ghost" size="icon" onClick={() => router.push('/dashboard')}>
+                  <User className="h-5 w-5" />
+                  <span className="sr-only">Dashboard</span>
+                </Button>
+                <Button variant="ghost" size="icon" onClick={handleLogout}>
+                  <LogOut className="h-5 w-5" />
+                  <span className="sr-only">Tancar Sessió</span>
+                </Button>
+              </>
             )}
             
             <Button variant="ghost" size="icon" className="relative" onClick={() => setCartOpen(true)}>

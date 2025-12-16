@@ -48,6 +48,7 @@ export default function LoginPage() {
                 const user = data[0];
                 // Guardar dades a localStorage
                 localStorage.setItem('user', JSON.stringify({ name: user.nombre, company: user.empresa }));
+                window.dispatchEvent(new Event('local-storage'));
                 router.push('/dashboard');
             } else {
                 setError('Dades incorrectes. Si us plau, verifica les teves credencials.');
