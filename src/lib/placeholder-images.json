@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "A beautifully decorated modern living room with comfortable furniture and stylish accessories.",
+      "imageUrl": "https://images.unsplash.com/photo-1761725406659-088c97a81fc0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3R5bGlzaCUyMGxpdmluZyUyMHJvb218ZW58MHx8fHwxNzY1ODY5ODUzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stylish living room"
+    },
+    {
+      "id": "product-1",
+      "description": "An elegant terracotta vase with a minimalist design.",
+      "imageUrl": "https://images.unsplash.com/photo-1729625561980-be4546863105?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0ZXJyYWNvdHRhJTIwdmFzZXxlbnwwfHx8fDE3NjU4NzU3NjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "terracotta vase"
+    },
+    {
+      "id": "product-2",
+      "description": "A set of two dusty rose scented candles in glass jars.",
+      "imageUrl": "https://images.unsplash.com/photo-1596433809252-260c2745dfdd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzY2VudGVkJTIwY2FuZGxlc3xlbnwwfHx8fDE3NjU4NzU3NjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scented candles"
+    },
+    {
+      "id": "product-3",
+      "description": "A soft beige throw blanket made of woven cotton.",
+      "imageUrl": "https://images.unsplash.com/photo-1614199548832-3f4b23ee2d9a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3b3ZlbiUyMGJsYW5rZXR8ZW58MHx8fHwxNzY1ODc1NzYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woven blanket"
+    },
+    {
+      "id": "product-4",
+      "description": "A minimalist wall clock with golden hands and no numbers.",
+      "imageUrl": "https://images.unsplash.com/photo-1761336615006-f32f4af8b521?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtaW5pbWFsaXN0JTIwY2xvY2t8ZW58MHx8fHwxNzY1ODc1NzYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "minimalist clock"
+    },
+    {
+      "id": "product-5",
+      "description": "A set of three ceramic planters in varying shades of terracotta and beige.",
+      "imageUrl": "https://images.unsplash.com/photo-1629380321590-3b3f75d66dec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjZXJhbWljJTIwcGxhbnRlcnN8ZW58MHx8fHwxNzY1ODE4NDc2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ceramic planters"
+    },
+    {
+      "id": "product-6",
+      "description": "Abstract line art print in a thin black frame.",
+      "imageUrl": "https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGFydHxlbnwwfHx8fDE3NjU4MjM0Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract art"
+    },
+    {
+      "id": "product-7",
+      "description": "A decorative dusty rose cushion with a geometric pattern.",
+      "imageUrl": "https://images.unsplash.com/photo-1764072363244-fad7e7a42f60?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYXR0ZXJuZWQlMjBjdXNoaW9ufGVufDB8fHx8MTc2NTg3NTc2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "patterned cushion"
+    },
+    {
+      "id": "product-8",
+      "description": "A rustic wooden serving tray with black metal handles.",
+      "imageUrl": "https://images.unsplash.com/photo-1626120140923-5e38d407fe03?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d29vZGVuJTIwdHJheXxlbnwwfHx8fDE3NjU4NzU3NjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wooden tray"
+    },
+    {
+      "id": "product-9",
+      "description": "A set of golden cutlery, including fork, knife, and spoon.",
+      "imageUrl": "https://images.unsplash.com/photo-1684315034944-d86c1757d096?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxnb2xkZW4lMjBjdXRsZXJ5fGVufDB8fHx8MTc2NTg3NTc2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "golden cutlery"
+    },
+    {
+      "id": "product-10",
+      "description": "A marble coaster set with gold inlay.",
+      "imageUrl": "https://images.unsplash.com/photo-1633082667270-26cea345c043?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtYXJibGUlMjBjb2FzdGVyc3xlbnwwfHx8fDE3NjU4NzU3NjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "marble coasters"
+    },
+    {
+      "id": "checkout-image",
+      "description": "A person happily holding a credit card in front of a laptop",
+      "imageUrl": "https://images.unsplash.com/photo-1674027392887-751d6396b710?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8b25saW5lJTIwc2hvcHBpbmd8ZW58MHx8fHwxNzY1ODU2NDkzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "online shopping"
+    }
+  ]
 }
