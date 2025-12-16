@@ -19,7 +19,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 
 export default function LoginPage() {
     const router = useRouter();
-    const [email, setEmail] = useState('');
+    const [usuari, setUsuari] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
@@ -29,14 +29,14 @@ export default function LoginPage() {
         setIsLoading(true);
         setError('');
 
-        if (!email || !password) {
+        if (!usuari || !password) {
             setError('Usuari i contrasenya són obligatoris.');
             setIsLoading(false);
             return;
         }
 
         try {
-            const response = await fetch(`https://sheetdb.io/api/v1/ou7t1agnjzvh7/search?email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}&sheet=usuaris`);
+            const response = await fetch(`https://sheetdb.io/api/v1/ou7t1agnjzvh7/search?usuari=${encodeURIComponent(usuari)}&password=${encodeURIComponent(password)}&sheet=usuaris`);
             
             if (!response.ok) {
                 throw new Error('Error en la connexió amb el servidor.');
@@ -47,7 +47,7 @@ export default function LoginPage() {
             if (data.length > 0) {
                 const user = data[0];
                 // Guardar dades a localStorage
-                localStorage.setItem('user', JSON.stringify({ name: user.nombre, company: user.empresa }));
+                localStorage.setItem('user', JSON.stringify({ name: user.nom, company: user.empresa }));
                 window.dispatchEvent(new Event('local-storage'));
                 router.push('/dashboard');
             } else {
@@ -79,8 +79,8 @@ export default function LoginPage() {
                 </Alert>
               )}
               <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" placeholder="tu@email.com" required value={email} onChange={(e) => setEmail(e.target.value)} />
+                <Label htmlFor="usuari">Usuari</Label>
+                <Input id="usuari" type="text" placeholder="El teu usuari" required value={usuari} onChange={(e) => setUsuari(e.target.value)} />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="password">Contrasenya</Label>
