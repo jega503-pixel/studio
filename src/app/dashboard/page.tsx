@@ -28,6 +28,7 @@ export default function DashboardPage() {
 
   const handleLogout = () => {
     localStorage.removeItem('user');
+    window.dispatchEvent(new Event('local-storage'));
     router.push('/login');
   };
 
@@ -40,7 +41,7 @@ export default function DashboardPage() {
   }
 
   if (!user) {
-    return null; // O un missatge indicant que ha de fer login
+    return null; 
   }
 
   return (

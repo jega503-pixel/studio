@@ -29,49 +29,33 @@ export default function Header() {
   const router = useRouter();
 
   useEffect(() => {
-    // Aquesta funció s'executarà només en el client
     const checkUser = () => {
       const userData = localStorage.getItem('user');
-      setUser(userData ? JSON.parse(userData) : null);
+      if (userData) {
+        setUser(JSON.parse(userData));
+      } else {
+        setUser(null);
+      }
     };
     
     checkUser();
 
-    // Escolta canvis en el localStorage
     const handleStorageChange = () => checkUser();
     window.addEventListener('storage', handleStorageChange);
     window.addEventListener('local-storage', handleStorageChange);
 
 
-    // Neteja l'event listener quan el component es desmunta
     return () => {
       window.removeEventListener('storage', handleStorageChange);
       window.removeEventListener('local-storage', handleStorageChange);
     }
   }, []);
 
-  useEffect(() => {
-    if (user) {
-        localStorage.setItem('user', JSON.stringify(user));
-    } else {
-        localStorage.removeItem('user');
-    }
-    window.dispatchEvent(new Event('local-storage'));
-  }, [user]);
-
   const handleLogout = () => {
-    setUser(null);
+    localStorage.removeItem('user');
+    window.dispatchEvent(new Event('local-storage'));
     router.push('/login');
   };
-
-  const handleAuthAction = () => {
-    if (user) {
-      router.push('/dashboard');
-    } else {
-      router.push('/login');
-    }
-  };
-
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
