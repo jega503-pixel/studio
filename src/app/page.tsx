@@ -27,7 +27,7 @@ export default function Home() {
             Accesorios que transforman tu hogar
           </h1>
           <p className="mt-4 max-w-2xl text-lg md:text-xl">
-            Descubre nuestra colección curada de accesorios para el hogar y dale un toque único y sofisticado a tu espacio.
+            Descubre nuestra colección de accesorios para el hogar y dale un toque único y sofisticado a tu espacio.
           </p>
           <Button asChild size="lg" className="mt-8 bg-primary/90 hover:bg-primary text-primary-foreground border-transparent">
             <Link href="#products">Explorar colección</Link>
