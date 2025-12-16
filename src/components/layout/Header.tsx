@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { Menu, ShoppingCart, Search, User, Globe } from 'lucide-react';
+import { Menu, ShoppingCart, Search, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useCart } from '@/context/cart-context';
@@ -12,12 +12,6 @@ import {
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
 import { useState } from 'react';
 
 const navLinks = [
@@ -29,13 +23,6 @@ export default function Header() {
   const { itemCount: cartItemCount } = useCart();
   const [isCartOpen, setCartOpen] = useState(false);
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  // Dummy functions for language change
-  const handleLanguageChange = (lang: string) => {
-    console.log(`Language changed to: ${lang}`);
-    // Here you would typically implement the logic to change the language
-    // e.g., using a library like next-i18next and router.push
-  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -98,20 +85,6 @@ export default function Header() {
                 <Search className="h-5 w-5" />
                 <span className="sr-only">Buscar</span>
             </Button>
-
-             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <Globe className="h-5 w-5" />
-                  <span className="sr-only">Seleccionar idioma</span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => handleLanguageChange('es')}>Castellano</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => handleLanguageChange('ca')}>Catalán</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => handleLanguageChange('en')}>Inglés</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
 
             <Button variant="ghost" size="icon">
               <User className="h-5 w-5" />
