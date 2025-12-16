@@ -8,20 +8,24 @@ import { Progress } from "@/components/ui/progress";
 import { Loader2, Search, Truck, Package, Home, CheckCircle } from 'lucide-react';
 
 // Tipus per a les dades de l'enviament
+type ShipmentStatus = 'Almacén origen' | 'en camino' | 'En entrega' | 'Lliurat';
+
 type Shipment = {
   tracking_code: string;
   origin: string;
   destination: string;
   eta: string;
-  current_location: string;
-  status: 'En magatzem' | 'En trànsit' | 'Lliurat';
+  location: string;
+  status: ShipmentStatus;
 };
 
-const statusConfig = {
-  'En magatzem': { progress: 10, color: 'bg-yellow-500', icon: Package },
-  'En trànsit': { progress: 50, color: 'bg-blue-500', icon: Truck },
-  'Lliurat': { progress: 100, color: 'bg-green-500', icon: CheckCircle },
+const statusConfig: Record<ShipmentStatus, { progress: number; color: string; icon: React.ElementType; label: string }> = {
+    'Almacén origen': { progress: 10, color: 'bg-yellow-500', icon: Package, label: 'En magatzem' },
+    'en camino': { progress: 50, color: 'bg-blue-500', icon: Truck, label: 'En trànsit' },
+    'En entrega': { progress: 50, color: 'bg-blue-500', icon: Truck, label: 'En trànsit' }, // Mapped to the same as 'en camino'
+    'Lliurat': { progress: 100, color: 'bg-green-500', icon: CheckCircle, label: 'Lliurat' },
 };
+
 
 export default function TrackingPage() {
   const [trackingCode, setTrackingCode] = useState('');
@@ -58,7 +62,7 @@ export default function TrackingPage() {
     }
   };
 
-  const currentStatus = shipment ? statusConfig[shipment.status] : null;
+  const currentStatusInfo = shipment ? statusConfig[shipment.status] : null;
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-16">
@@ -85,7 +89,7 @@ export default function TrackingPage() {
             ) : (
               <Search className="h-5 w-5" />
             )}
-            <span className="sr-only md:not-sr-only md:ml-2">Cercar</span>
+            <span className="hidden md:inline md:ml-2">Cercar</span>
           </Button>
         </div>
 
@@ -100,17 +104,17 @@ export default function TrackingPage() {
         </div>
       )}
 
-      {shipment && currentStatus && (
+      {shipment && currentStatusInfo && (
         <Card className="max-w-3xl mx-auto mt-12 shadow-lg animate-in fade-in-50">
           <CardHeader>
             <CardTitle className="font-body text-xl md:text-2xl">Resultats per: {shipment.tracking_code}</CardTitle>
-            <CardDescription>Estat de l'enviament: <span className={`font-semibold text-${currentStatus.color.replace('bg-','').replace('-500','')}`}>{shipment.status}</span></CardDescription>
+            <CardDescription>Estat de l'enviament: <span className={`font-semibold text-primary`}>{currentStatusInfo.label}</span></CardDescription>
           </CardHeader>
           <CardContent>
             <div className="mb-8">
                 <h3 className="font-semibold mb-4 text-center">Progrés de l'Enviament</h3>
                 <div className="relative w-full">
-                    <Progress value={currentStatus.progress} className={`h-2 ${currentStatus.color}`} />
+                    <Progress value={currentStatusInfo.progress} className={`h-2 ${currentStatusInfo.color}`} />
                     <div className="flex justify-between mt-2 text-xs text-muted-foreground">
                         <div className="flex flex-col items-center">
                             <Package className="h-5 w-5 mb-1"/>
@@ -142,7 +146,7 @@ export default function TrackingPage() {
                  <div className="space-y-4">
                     <div>
                         <h4 className="font-semibold text-muted-foreground">Ubicació Actual</h4>
-                        <p className="text-base">{shipment.current_location}</p>
+                        <p className="text-base">{shipment.location}</p>
                     </div>
                     <div>
                         <h4 className="font-semibold text-muted-foreground">Data prevista de lliurament (ETA)</h4>
