@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { CartProvider } from '@/context/cart-context';
+import { WishlistProvider } from '@/context/wishlist-context';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
@@ -25,10 +26,12 @@ export default function RootLayout({
       </head>
       <body className={cn('font-body antialiased flex flex-col min-h-screen')}>
         <CartProvider>
+          <WishlistProvider>
             <Header />
             <main className="flex-grow">{children}</main>
             <Footer />
             <Toaster />
+          </WishlistProvider>
         </CartProvider>
       </body>
     </html>
