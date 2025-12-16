@@ -17,7 +17,7 @@ const GenerateDecorSuggestionsInputSchema = z.object({
     .describe('A list of product IDs that the user has selected.'),
   userPreferences: z
     .string()
-    .describe('A description of the user\u2019s decor preferences, style, and room type.'),
+    .describe('A description of the user’s decor preferences, style, and room type.'),
 });
 
 export type GenerateDecorSuggestionsInput = z.infer<

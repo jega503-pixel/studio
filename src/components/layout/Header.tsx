@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { Menu, ShoppingCart, Search, User } from 'lucide-react';
+import { Menu, ShoppingCart, Search, User, Truck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useCart } from '@/context/cart-context';
@@ -17,6 +17,7 @@ import { useState } from 'react';
 const navLinks = [
   { href: '/', label: 'Inicio' },
   { href: '/decor-assist', label: 'Asistente' },
+  { href: '/tracking', label: 'Seguimiento' },
 ];
 
 export default function Header() {
