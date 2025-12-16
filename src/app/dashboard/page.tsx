@@ -28,7 +28,7 @@ export default function DashboardPage() {
 
   const handleLogout = () => {
     localStorage.removeItem('user');
-    window.dispatchEvent(new Event('local-storage'));
+    window.dispatchEvent(new Event('local-storage')); // Notifica a la capçalera del canvi
     router.push('/login');
   };
 
@@ -41,14 +41,14 @@ export default function DashboardPage() {
   }
 
   if (!user) {
-    return null; 
+    return null; // Evita mostrar res mentre es redirigeix
   }
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-16">
       <Card className="max-w-2xl mx-auto">
         <CardHeader>
-          <CardTitle className="font-headline text-3xl">Benvingut, {user.name}!</CardTitle>
+          <CardTitle className="font-headline text-3xl">Benvingut a la teva zona privada, {user.name}!</CardTitle>
           <CardDescription>Aquest és el teu panell de control personalitzat.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -58,7 +58,7 @@ export default function DashboardPage() {
             <p>{user.company}</p>
           </div>
           <Button onClick={handleLogout} variant="outline">
-            Tancar Sessió
+            Sortir
           </Button>
         </CardContent>
       </Card>

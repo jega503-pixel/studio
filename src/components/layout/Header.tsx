@@ -40,9 +40,10 @@ export default function Header() {
     
     checkUser();
 
+    // Afegeix listeners per actualitzar l'estat quan el localStorage canviï
     const handleStorageChange = () => checkUser();
     window.addEventListener('storage', handleStorageChange);
-    window.addEventListener('local-storage', handleStorageChange);
+    window.addEventListener('local-storage', handleStorageChange); // Listener per l'esdeveniment personalitzat
 
 
     return () => {
@@ -53,7 +54,7 @@ export default function Header() {
 
   const handleLogout = () => {
     localStorage.removeItem('user');
-    window.dispatchEvent(new Event('local-storage'));
+    window.dispatchEvent(new Event('local-storage')); // Notifica a altres components
     router.push('/login');
   };
 
@@ -137,7 +138,7 @@ export default function Header() {
                 <span className="sr-only">Buscar</span>
             </Button>
 
-            {user && (
+            {user ? (
               <>
                 <Button variant="ghost" size="icon" onClick={() => router.push('/dashboard')}>
                   <User className="h-5 w-5" />
@@ -148,6 +149,11 @@ export default function Header() {
                   <span className="sr-only">Tancar Sessió</span>
                 </Button>
               </>
+            ) : (
+                 <Button variant="ghost" size="icon" onClick={() => router.push('/login')}>
+                  <User className="h-5 w-5" />
+                  <span className="sr-only">Login</span>
+                </Button>
             )}
             
             <Button variant="ghost" size="icon" className="relative" onClick={() => setCartOpen(true)}>
