@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="flex flex-col items-start">
             <Link href="/" className="flex items-center space-x-2 mb-4">
               <Logo />
-              <span className="font-bold font-headline text-xl">Casabella</span>
+              <span className="font-bold font-headline text-xl tracking-wider">CASA BELLA</span>
             </Link>
             <p className="text-sm">Accesorios que transforman tu hogar.</p>
           </div>

@@ -22,7 +22,7 @@ const navLinks = [
 ];
 
 export default function Header() {
-  const { itemCount: cartItemCount } = useCart();
+  const { itemCount } = useCart();
   const [isCartOpen, setCartOpen] = useState(false);
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [user, setUser] = useState<{name: string} | null>(null);
@@ -64,8 +64,8 @@ export default function Header() {
         <div className="mr-4 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <Logo />
-            <span className="hidden font-bold sm:inline-block font-headline text-lg">
-              Casabella
+            <span className="hidden font-bold sm:inline-block font-headline text-lg tracking-wider">
+              CASA BELLA
             </span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
@@ -103,7 +103,7 @@ export default function Header() {
               <div className="p-4">
                 <Link href="/" className="mr-6 flex items-center space-x-2 mb-8" onClick={() => setMobileMenuOpen(false)}>
                   <Logo />
-                  <span className="font-bold font-headline text-lg">Casabella</span>
+                  <span className="font-bold font-headline text-lg tracking-wider">CASA BELLA</span>
                 </Link>
                 <nav className="flex flex-col space-y-4">
                   {navLinks.map(link => (
@@ -158,9 +158,9 @@ export default function Header() {
             
             <Button variant="ghost" size="icon" className="relative" onClick={() => setCartOpen(true)}>
               <ShoppingCart className="h-5 w-5" />
-              {cartItemCount > 0 && (
+              {itemCount > 0 && (
                 <Badge variant="destructive" className="absolute top-0 right-0 h-4 w-4 justify-center p-0 text-xs">
-                  {cartItemCount}
+                  {itemCount}
                 </Badge>
               )}
               <span className="sr-only">Shopping Cart</span>
