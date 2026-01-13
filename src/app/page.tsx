@@ -38,7 +38,7 @@ export default function Home() {
 
       <section id="products" className="py-12 md:py-20">
         <div className="container mx-auto px-4">
-          <h2 className="font-headline text-3xl md:text-4xl text-center mb-10 text-primary">Nuestros Productos</h2>
+          <h2 className="font-headline text-3xl md:text-4xl text-center mb-10 text-brown-700">Nuestros Productos</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />

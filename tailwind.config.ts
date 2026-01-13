@@ -22,6 +22,9 @@ export default {
         code: ['monospace'],
       },
       colors: {
+        brown: {
+          '700': '#5d4037',
+        },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
