@@ -24,7 +24,7 @@ export default function Home() {
         )}
         <div className="absolute inset-0 bg-black/40" />
         <div className="relative z-10 flex flex-col items-center justify-center h-full text-center p-4">
-          <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl tracking-wider leading-tight text-primary drop-shadow-lg">
+          <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl tracking-wider leading-tight text-primary-foreground drop-shadow-lg">
             Accesorios que transforman tu hogar
           </h1>
           <p className="mt-4 max-w-2xl text-lg md:text-xl">
