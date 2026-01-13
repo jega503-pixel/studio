@@ -4,47 +4,48 @@
 
 @layer base {
   :root {
-    --background: 30 40% 98%;
-    --foreground: 25 15% 20%;
-    --card: 30 30% 99%;
-    --card-foreground: 25 15% 20%;
-    --popover: 30 30% 99%;
-    --popover-foreground: 25 15% 20%;
-    --primary: 18 56% 52%;
-    --primary-foreground: 20 20% 99%;
-    --secondary: 30 25% 94%;
-    --secondary-foreground: 25 15% 25%;
-    --muted: 30 25% 94%;
-    --muted-foreground: 25 10% 45%;
-    --accent: 80 20% 45%;
-    --accent-foreground: 80 20% 98%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 30 20% 88%;
-    --input: 30 20% 92%;
-    --ring: 18 56% 52%;
+    --background: 220 10% 12%; /* Gris Carbó Fosc */
+    --foreground: 40 30% 92%; /* Crema clar */
+    --card: 220 10% 16%;
+    --card-foreground: 40 30% 92%;
+    --popover: 220 10% 12%;
+    --popover-foreground: 40 30% 92%;
+    --primary: 150 30% 35%; /* Verd Bosc */
+    --primary-foreground: 150 20% 95%;
+    --secondary: 220 10% 25%;
+    --secondary-foreground: 40 30% 92%;
+    --muted: 220 10% 25%;
+    --muted-foreground: 40 20% 75%;
+    --accent: 40 80% 55%; /* Daurat */
+    --accent-foreground: 40 100% 10%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 10% 30%;
+    --input: 220 10% 30%;
+    --ring: 40 80% 55%;
     --radius: 0.5rem;
   }
+
   .dark {
-    --background: 25 10% 12%;
-    --foreground: 30 20% 90%;
-    --card: 25 10% 15%;
-    --card-foreground: 30 20% 90%;
-    --popover: 25 10% 12%;
-    --popover-foreground: 30 20% 90%;
-    --primary: 18 50% 48%;
-    --primary-foreground: 20 15% 95%;
-    --secondary: 30 10% 20%;
-    --secondary-foreground: 30 20% 90%;
-    --muted: 30 10% 20%;
-    --muted-foreground: 30 15% 65%;
-    --accent: 80 25% 40%;
-    --accent-foreground: 80 15% 95%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 30 10% 25%;
-    --input: 30 10% 25%;
-    --ring: 18 50% 48%;
+    --background: 220 10% 12%; /* El tema per defecte ara és fosc */
+    --foreground: 40 30% 92%;
+    --card: 220 10% 16%;
+    --card-foreground: 40 30% 92%;
+    --popover: 220 10% 12%;
+    --popover-foreground: 40 30% 92%;
+    --primary: 150 30% 35%;
+    --primary-foreground: 150 20% 95%;
+    --secondary: 220 10% 25%;
+    --secondary-foreground: 40 30% 92%;
+    --muted: 220 10% 25%;
+    --muted-foreground: 40 20% 75%;
+    --accent: 40 80% 55%;
+    --accent-foreground: 40 100% 10%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 10% 30%;
+    --input: 220 10% 30%;
+    --ring: 40 80% 55%;
   }
 }
 
