@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -23,7 +24,7 @@ export default function Home() {
         )}
         <div className="absolute inset-0 bg-black/40" />
         <div className="relative z-10 flex flex-col items-center justify-center h-full text-center p-4">
-          <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl tracking-wider leading-tight text-primary-foreground drop-shadow-lg">
+          <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl tracking-wider leading-tight text-primary drop-shadow-lg">
             Accesorios que transforman tu hogar
           </h1>
           <p className="mt-4 max-w-2xl text-lg md:text-xl">
@@ -37,7 +38,7 @@ export default function Home() {
 
       <section id="products" className="py-12 md:py-20">
         <div className="container mx-auto px-4">
-          <h2 className="font-headline text-3xl md:text-4xl text-center mb-10">Nuestros Productos</h2>
+          <h2 className="font-headline text-3xl md:text-4xl text-center mb-10 text-primary">Nuestros Productos</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />
