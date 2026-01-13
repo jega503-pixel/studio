@@ -4,47 +4,47 @@
 
 @layer base {
   :root {
-    --background: 150 20% 18%; /* Verd Fosc Elegant */
-    --foreground: 40 30% 92%; /* Crema clar */
-    --card: 150 20% 22%;
-    --card-foreground: 40 30% 92%;
-    --popover: 150 25% 10%;
-    --popover-foreground: 40 30% 92%;
+    --background: 30 15% 96%; /* Un blanc trencat molt suau */
+    --foreground: 150 60% 15%; /* Verd botella fosc i ric */
+    --card: 30 20% 100%;
+    --card-foreground: 150 60% 15%;
+    --popover: 30 25% 98%;
+    --popover-foreground: 150 60% 15%;
     --primary: 40 80% 55%; /* Daurat */
     --primary-foreground: 40 100% 10%;
-    --secondary: 150 15% 30%;
-    --secondary-foreground: 40 30% 92%;
-    --muted: 150 15% 30%;
-    --muted-foreground: 40 20% 75%;
-    --accent: 150 30% 45%; /* Verd Bosc (lleugerament més clar) */
-    --accent-foreground: 150 20% 95%;
+    --secondary: 150 15% 90%;
+    --secondary-foreground: 150 50% 20%;
+    --muted: 150 15% 85%;
+    --muted-foreground: 150 30% 40%;
+    --accent: 150 40% 75%; /* Un verd suau per a accents */
+    --accent-foreground: 150 60% 15%;
     --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 100%;
-    --border: 150 15% 28%;
-    --input: 150 15% 28%;
+    --border: 150 20% 88%;
+    --input: 150 20% 92%;
     --ring: 40 80% 55%;
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 150 20% 18%;
-    --foreground: 40 30% 92%;
-    --card: 150 20% 22%;
-    --card-foreground: 40 30% 92%;
-    --popover: 150 25% 10%;
-    --popover-foreground: 40 30% 92%;
-    --primary: 40 80% 55%;
+    --background: 150 30% 12%; /* Verd molt fosc per al mode fosc */
+    --foreground: 150 20% 85%; /* Un verd molt clar per al text */
+    --card: 150 30% 16%;
+    --card-foreground: 150 20% 85%;
+    --popover: 150 30% 10%;
+    --popover-foreground: 150 20% 85%;
+    --primary: 40 80% 55%; /* Daurat es manté */
     --primary-foreground: 40 100% 10%;
-    --secondary: 150 15% 30%;
-    --secondary-foreground: 40 30% 92%;
-    --muted: 150 15% 30%;
-    --muted-foreground: 40 20% 75%;
-    --accent: 150 30% 45%;
-    --accent-foreground: 150 20% 95%;
-    --destructive: 0 70% 50%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 150 15% 28%;
-    --input: 150 15% 28%;
+    --secondary: 150 25% 22%;
+    --secondary-foreground: 150 20% 85%;
+    --muted: 150 25% 22%;
+    --muted-foreground: 150 20% 65%;
+    --accent: 150 35% 35%;
+    --accent-foreground: 150 15% 95%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 85.7% 97.3%;
+    --border: 150 25% 25%;
+    --input: 150 25% 25%;
     --ring: 40 80% 55%;
   }
 }
