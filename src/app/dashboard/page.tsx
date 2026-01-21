@@ -17,18 +17,21 @@ export default function DashboardPage() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    // Check if user is logged in from localStorage
     const userData = localStorage.getItem('user');
     if (userData) {
       setUser(JSON.parse(userData));
     } else {
+      // If not, redirect to login page
       router.push('/login');
     }
     setIsLoading(false);
   }, [router]);
 
   const handleLogout = () => {
+    // Clear localStorage and redirect to login
     localStorage.removeItem('user');
-    window.dispatchEvent(new Event('local-storage')); // Notifica a la capçalera del canvi
+    window.dispatchEvent(new Event('local-storage')); // Notify header of the change
     router.push('/login');
   };
 
@@ -41,7 +44,8 @@ export default function DashboardPage() {
   }
 
   if (!user) {
-    return null; // Evita mostrar res mentre es redirigeix
+    // Avoid showing anything while redirecting
+    return null;
   }
 
   return (
