@@ -10,7 +10,7 @@
     --card-foreground: 130 20% 15%;
     --popover: 130 30% 96%;
     --popover-foreground: 130 20% 15%;
-    --primary: 130 40% 30%;
+    --primary: 130 40% 20%;
     --primary-foreground: 130 30% 98%;
     --secondary: 130 30% 88%;
     --secondary-foreground: 130 20% 15%;
@@ -54,5 +54,24 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #zona-factura, #zona-factura * {
+    visibility: visible;
+  }
+  #zona-factura {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
   }
 }

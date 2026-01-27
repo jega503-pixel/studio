@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { Menu, ShoppingCart, Search, User, LogOut } from 'lucide-react';
+import { Menu, ShoppingCart, Search, User, LogOut, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useCart } from '@/context/cart-context';
@@ -59,7 +59,7 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 print:hidden">
       <div className="container flex h-16 items-center">
         <div className="mr-4 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
@@ -78,13 +78,9 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
-            {user ? (
-              <Link href="/dashboard" className="transition-colors hover:text-primary">
-                Dashboard
-              </Link>
-            ) : (
-              <Link href="/login" className="transition-colors hover:text-primary">
-                Login
+            {user && (
+              <Link href="/documents" className="transition-colors hover:text-primary">
+                Documents
               </Link>
             )}
           </nav>
@@ -116,6 +112,11 @@ export default function Header() {
                       {link.label}
                     </Link>
                   ))}
+                  {user && (
+                    <Link href="/documents" className="text-lg transition-colors hover:text-primary" onClick={() => setMobileMenuOpen(false)}>
+                      Documents
+                    </Link>
+                  )}
                   {user ? (
                     <Link href="/dashboard" className="text-lg transition-colors hover:text-primary" onClick={() => setMobileMenuOpen(false)}>
                       Dashboard
