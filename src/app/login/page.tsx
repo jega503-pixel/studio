@@ -47,8 +47,8 @@ export default function LoginPage() {
 
             if (data.length > 0) {
                 const user = data[0];
-                // Guarda les dades de l'usuari (nom i empresa) al localStorage
-                localStorage.setItem('user', JSON.stringify({ name: user.nom, company: user.empresa }));
+                // Guarda l'identificador correcte ('usuari') per consistència
+                localStorage.setItem('user', JSON.stringify({ name: user.usuari, company: user.empresa }));
                 window.dispatchEvent(new Event('local-storage')); // Notifica a altres components del canvi
                 router.push('/dashboard');
             } else {
