@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableFooter } from '@/components/ui/table';
 import { Loader2, Printer, ArrowLeft } from 'lucide-react';
 import Logo from '@/components/layout/Logo';
+import { Badge } from '@/components/ui/badge';
 
 // --- Tipus de Dades ---
 type DocumentLine = {
@@ -20,6 +21,7 @@ type DocumentLine = {
   iva: string;
   dte: string;
   albara: string;
+  estat: string;
 };
 
 type User = {
@@ -36,6 +38,7 @@ type Invoice = {
   date: string;
   paymentMethod: string;
   clientData: User;
+  status: string;
   lines: {
     concept: string;
     unitPrice: number;
@@ -165,6 +168,7 @@ export default function DocumentsPage() {
                 date: firstLine.data,
                 paymentMethod: firstLine.fpagament,
                 clientData,
+                status: firstLine.estat,
                 lines: invoiceLines,
                 subtotal,
                 vatSummary,
@@ -192,6 +196,20 @@ export default function DocumentsPage() {
   const handlePrint = () => {
     window.print();
   };
+
+  const getBadgeVariant = (status: string): 'default' | 'secondary' | 'destructive' | 'outline' => {
+      if (!status) return 'outline';
+      switch (status.toLowerCase()) {
+          case 'pagada':
+              return 'default';
+          case 'pendent':
+              return 'secondary';
+          case 'anul·lada':
+              return 'destructive';
+          default:
+              return 'outline';
+      }
+  }
 
   if (!currentUser) {
     return (
@@ -237,6 +255,11 @@ export default function DocumentsPage() {
                         <h2 className="text-2xl font-bold uppercase text-primary">Factura</h2>
                         <p className="mt-1 text-gray-700"><strong>Nº:</strong> {selectedInvoice.invoiceNumber}</p>
                         <p className="text-gray-700"><strong>Data:</strong> {selectedInvoice.date ? new Date(selectedInvoice.date.split('/').reverse().join('-')).toLocaleDateString('ca-ES') : ''}</p>
+                        {selectedInvoice.status && (
+                            <div className="mt-2">
+                                <Badge variant={getBadgeVariant(selectedInvoice.status)} className="capitalize">{selectedInvoice.status}</Badge>
+                            </div>
+                        )}
                     </div>
                 </header>
 
@@ -321,14 +344,15 @@ export default function DocumentsPage() {
                 invoices.map(invoice => (
                     <Card key={invoice.invoiceNumber}>
                         <CardHeader>
-                            <div className="flex justify-between items-center">
+                            <div className="flex justify-between items-start">
                                 <div>
                                     <CardTitle>Factura Nº {invoice.invoiceNumber}</CardTitle>
                                     <CardDescription>Data: {invoice.date ? new Date(invoice.date.split('/').reverse().join('-')).toLocaleDateString('ca-ES') : ''}</CardDescription>
+                                    <p className="text-sm text-muted-foreground mt-2">Client: {invoice.clientData.empresa || invoice.clientData.usuari}</p>
                                 </div>
-                                <div className="text-right">
+                                <div className="text-right space-y-2">
                                     <p className="font-bold text-2xl">{invoice.total.toFixed(2)} €</p>
-                                    <p className="text-sm text-muted-foreground">Client: {invoice.clientData.empresa || invoice.clientData.usuari}</p>
+                                    {invoice.status && <Badge variant={getBadgeVariant(invoice.status)} className="capitalize">{invoice.status}</Badge>}
                                 </div>
                             </div>
                         </CardHeader>
