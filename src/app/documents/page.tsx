@@ -128,10 +128,10 @@ export default function DocumentsPage() {
             const vatSummaryMap = new Map<number, { base: number; amount: number }>();
 
             const invoiceLines = lines.map(line => {
-                const unitPrice = parseFloat(line.preu_unitari.replace(',', '.')) || 0;
-                const quantity = parseFloat(line.unitats.replace(',', '.')) || 0;
-                const discount = parseFloat(line.dte.replace(',', '.')) || 0;
-                const vatRate = parseFloat(line.iva.replace(',', '.')) || 0;
+                const unitPrice = parseFloat((line.preu_unitari || '0').replace(',', '.')) || 0;
+                const quantity = parseFloat((line.unitats || '0').replace(',', '.')) || 0;
+                const discount = parseFloat((line.dte || '0').replace(',', '.')) || 0;
+                const vatRate = parseFloat((line.iva || '0').replace(',', '.')) || 0;
 
                 const lineTotal = unitPrice * quantity;
                 const discountAmount = lineTotal * (discount / 100);
@@ -171,6 +171,7 @@ export default function DocumentsPage() {
                 total,
             };
         }).sort((a, b) => {
+            if (!a.date || !b.date) return 0;
             const dateA = new Date(a.date.split('/').reverse().join('-'));
             const dateB = new Date(b.date.split('/').reverse().join('-'));
             return dateB.getTime() - dateA.getTime();
@@ -235,7 +236,7 @@ export default function DocumentsPage() {
                     <div className="text-right">
                         <h2 className="text-2xl font-bold uppercase text-primary">Factura</h2>
                         <p className="mt-1 text-gray-700"><strong>Nº:</strong> {selectedInvoice.invoiceNumber}</p>
-                        <p className="text-gray-700"><strong>Data:</strong> {new Date(selectedInvoice.date.split('/').reverse().join('-')).toLocaleDateString('ca-ES')}</p>
+                        <p className="text-gray-700"><strong>Data:</strong> {selectedInvoice.date ? new Date(selectedInvoice.date.split('/').reverse().join('-')).toLocaleDateString('ca-ES') : ''}</p>
                     </div>
                 </header>
 
@@ -323,7 +324,7 @@ export default function DocumentsPage() {
                             <div className="flex justify-between items-center">
                                 <div>
                                     <CardTitle>Factura Nº {invoice.invoiceNumber}</CardTitle>
-                                    <CardDescription>Data: {new Date(invoice.date.split('/').reverse().join('-')).toLocaleDateString('ca-ES')}</CardDescription>
+                                    <CardDescription>Data: {invoice.date ? new Date(invoice.date.split('/').reverse().join('-')).toLocaleDateString('ca-ES') : ''}</CardDescription>
                                 </div>
                                 <div className="text-right">
                                     <p className="font-bold text-2xl">{invoice.total.toFixed(2)} €</p>
