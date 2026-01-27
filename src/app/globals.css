@@ -10,7 +10,7 @@
     --card-foreground: 130 20% 15%;
     --popover: 130 30% 96%;
     --popover-foreground: 130 20% 15%;
-    --primary: 130 40% 15%;
+    --primary: 130 40% 40%;
     --primary-foreground: 130 30% 98%;
     --secondary: 130 30% 88%;
     --secondary-foreground: 130 20% 15%;
@@ -22,7 +22,7 @@
     --destructive-foreground: 210 40% 98%;
     --border: 130 20% 80%;
     --input: 130 20% 80%;
-    --ring: 130 35% 45%;
+    --ring: 130 40% 45%;
   }
 
   .dark {

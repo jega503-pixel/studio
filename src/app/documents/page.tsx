@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableFooter } from '@/components/ui/table';
-import { Loader2, Printer, ArrowLeft } from 'lucide-react';
+import { Loader2, Printer, ArrowLeft, CheckCircle } from 'lucide-react';
 import Logo from '@/components/layout/Logo';
 import { Badge } from '@/components/ui/badge';
 
@@ -256,7 +256,8 @@ export default function DocumentsPage() {
                         <p className="mt-1 text-gray-700"><strong>Nº:</strong> {selectedInvoice.invoiceNumber}</p>
                         <p className="text-gray-700"><strong>Data:</strong> {selectedInvoice.date ? new Date(selectedInvoice.date.split('/').reverse().join('-')).toLocaleDateString('ca-ES') : ''}</p>
                         {selectedInvoice.status && (
-                            <div className="mt-2">
+                            <div className="mt-2 flex items-center justify-end gap-2">
+                                {selectedInvoice.status.toLowerCase() === 'pagada' && <CheckCircle className="h-5 w-5 text-primary" />}
                                 <Badge variant={getBadgeVariant(selectedInvoice.status)} className="capitalize">{selectedInvoice.status}</Badge>
                             </div>
                         )}
@@ -352,7 +353,10 @@ export default function DocumentsPage() {
                                 </div>
                                 <div className="text-right space-y-2">
                                     <p className="font-bold text-2xl">{invoice.total.toFixed(2)} €</p>
-                                    {invoice.status && <Badge variant={getBadgeVariant(invoice.status)} className="capitalize">{invoice.status}</Badge>}
+                                    <div className="flex justify-end items-center gap-2">
+                                        {invoice.status && invoice.status.toLowerCase() === 'pagada' && <CheckCircle className="h-5 w-5 text-primary" />}
+                                        {invoice.status && <Badge variant={getBadgeVariant(invoice.status)} className="capitalize">{invoice.status}</Badge>}
+                                    </div>
                                 </div>
                             </div>
                         </CardHeader>
