@@ -98,7 +98,7 @@ export default function DocumentsPage() {
         const documentLines: DocumentLine[] = await docsRes.json();
         const users: User[] = await usersRes.json();
 
-        const activeUser = users.find(u => u.usuari === currentUser.name);
+        const activeUser = users.find(u => u.usuari && u.usuari.trim() === currentUser.name.trim());
 
         if (!activeUser) {
           throw new Error("No s'ha trobat l'usuari actiu a la base de dades.");
@@ -109,18 +109,20 @@ export default function DocumentsPage() {
 
         const filteredLines = isAdmin
           ? documentLines
-          : documentLines.filter(line => line.usuari === currentUser.name);
+          : documentLines.filter(line => line.usuari && line.usuari.trim() === currentUser.name.trim());
 
         // Agrupar línies per número de factura
         const groupedInvoices: { [key: string]: DocumentLine[] } = filteredLines.reduce((acc, line) => {
-          (acc[line.num_factura] = acc[line.num_factura] || []).push(line);
+            if(line.num_factura) {
+                (acc[line.num_factura] = acc[line.num_factura] || []).push(line);
+            }
           return acc;
         }, {} as { [key: string]: DocumentLine[] });
 
 
         const processedInvoices: Invoice[] = Object.values(groupedInvoices).map(lines => {
             const firstLine = lines[0];
-            const clientData = users.find(u => u.usuari === firstLine.usuari) || {} as User;
+            const clientData = users.find(u => u.usuari && firstLine.usuari && u.usuari.trim() === firstLine.usuari.trim()) || {} as User;
 
             let subtotal = 0;
             const vatSummaryMap = new Map<number, { base: number; amount: number }>();
@@ -168,7 +170,11 @@ export default function DocumentsPage() {
                 vatSummary,
                 total,
             };
-        }).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+        }).sort((a, b) => {
+            const dateA = new Date(a.date.split('/').reverse().join('-'));
+            const dateB = new Date(b.date.split('/').reverse().join('-'));
+            return dateB.getTime() - dateA.getTime();
+        });
 
         setInvoices(processedInvoices);
 
@@ -180,7 +186,7 @@ export default function DocumentsPage() {
     };
 
     fetchData();
-  }, [currentUser]);
+  }, [currentUser, router]);
   
   const handlePrint = () => {
     window.print();
@@ -218,28 +224,28 @@ export default function DocumentsPage() {
                     <Printer className="mr-2" /> Imprimir PDF
                 </Button>
             </div>
-            <div id="zona-factura" className="max-w-4xl mx-auto p-8 bg-white shadow-lg rounded-lg border">
+            <div id="zona-factura" className="max-w-4xl mx-auto p-8 bg-white shadow-lg rounded-lg border text-black">
                 <header className="flex justify-between items-start pb-6 border-b">
                     <div className="w-1/2">
                         <Logo />
-                        <h1 className="font-headline text-3xl font-bold mt-2">{SELLER_DATA.name}</h1>
-                        <p className="text-sm text-muted-foreground">{SELLER_DATA.address}</p>
-                        <p className="text-sm text-muted-foreground">{SELLER_DATA.phone} | {SELLER_DATA.email}</p>
+                        <h1 className="font-headline text-3xl font-bold mt-2 text-gray-800">{SELLER_DATA.name}</h1>
+                        <p className="text-sm text-gray-600">{SELLER_DATA.address}</p>
+                        <p className="text-sm text-gray-600">{SELLER_DATA.phone} | {SELLER_DATA.email}</p>
                     </div>
                     <div className="text-right">
                         <h2 className="text-2xl font-bold uppercase text-primary">Factura</h2>
-                        <p className="mt-1"><strong>Nº:</strong> {selectedInvoice.invoiceNumber}</p>
-                        <p><strong>Data:</strong> {new Date(selectedInvoice.date).toLocaleDateString('ca-ES')}</p>
+                        <p className="mt-1 text-gray-700"><strong>Nº:</strong> {selectedInvoice.invoiceNumber}</p>
+                        <p className="text-gray-700"><strong>Data:</strong> {new Date(selectedInvoice.date.split('/').reverse().join('-')).toLocaleDateString('ca-ES')}</p>
                     </div>
                 </header>
 
                 <section className="grid grid-cols-2 gap-8 my-8">
                      <div>
-                        <h3 className="text-sm font-semibold uppercase text-muted-foreground">Facturat a:</h3>
-                        <p className="font-bold text-lg">{selectedInvoice.clientData.empresa || selectedInvoice.clientData.usuari}</p>
-                        <p>{selectedInvoice.clientData.fiscalid}</p>
-                        <p>{selectedInvoice.clientData.adreca}</p>
-                        <p>{selectedInvoice.clientData.telefon}</p>
+                        <h3 className="text-sm font-semibold uppercase text-gray-500">Facturat a:</h3>
+                        <p className="font-bold text-lg text-gray-800">{selectedInvoice.clientData.empresa || selectedInvoice.clientData.usuari}</p>
+                        <p className="text-gray-700">{selectedInvoice.clientData.fiscalid}</p>
+                        <p className="text-gray-700">{selectedInvoice.clientData.adreca}</p>
+                        <p className="text-gray-700">{selectedInvoice.clientData.telefon}</p>
                      </div>
                 </section>
 
@@ -247,19 +253,19 @@ export default function DocumentsPage() {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead className="w-1/2">Concepte</TableHead>
-                                <TableHead className="text-right">P. Unitari</TableHead>
-                                <TableHead className="text-right">Uds.</TableHead>
-                                <TableHead className="text-right">Net</TableHead>
+                                <TableHead className="w-1/2 text-gray-600">Concepte</TableHead>
+                                <TableHead className="text-right text-gray-600">P. Unitari</TableHead>
+                                <TableHead className="text-right text-gray-600">Uds.</TableHead>
+                                <TableHead className="text-right text-gray-600">Net</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
                             {selectedInvoice.lines.map((line, index) => (
                                 <TableRow key={index}>
-                                    <TableCell className="font-medium">{line.concept}</TableCell>
-                                    <TableCell className="text-right">{line.unitPrice.toFixed(2)} €</TableCell>
-                                    <TableCell className="text-right">{line.quantity}</TableCell>
-                                    <TableCell className="text-right">{line.netTotal.toFixed(2)} €</TableCell>
+                                    <TableCell className="font-medium text-gray-800">{line.concept}</TableCell>
+                                    <TableCell className="text-right text-gray-700">{line.unitPrice.toFixed(2)} €</TableCell>
+                                    <TableCell className="text-right text-gray-700">{line.quantity}</TableCell>
+                                    <TableCell className="text-right text-gray-700">{line.netTotal.toFixed(2)} €</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
@@ -271,18 +277,18 @@ export default function DocumentsPage() {
                         <Table>
                             <TableBody>
                                 <TableRow>
-                                    <TableCell className="font-semibold">Subtotal</TableCell>
-                                    <TableCell className="text-right">{selectedInvoice.subtotal.toFixed(2)} €</TableCell>
+                                    <TableCell className="font-semibold text-gray-800">Subtotal</TableCell>
+                                    <TableCell className="text-right text-gray-700">{selectedInvoice.subtotal.toFixed(2)} €</TableCell>
                                 </TableRow>
                                 {selectedInvoice.vatSummary.map(vat => (
                                      <TableRow key={vat.rate}>
-                                        <TableCell>IVA ({vat.rate}%) sobre {vat.base.toFixed(2)} €</TableCell>
-                                        <TableCell className="text-right">{vat.amount.toFixed(2)} €</TableCell>
+                                        <TableCell className="text-gray-700">IVA ({vat.rate}%) sobre {vat.base.toFixed(2)} €</TableCell>
+                                        <TableCell className="text-right text-gray-700">{vat.amount.toFixed(2)} €</TableCell>
                                     </TableRow>
                                 ))}
-                                 <TableRow className="font-bold text-lg bg-secondary">
-                                    <TableCell>TOTAL</TableCell>
-                                    <TableCell className="text-right">{selectedInvoice.total.toFixed(2)} €</TableCell>
+                                 <TableRow className="font-bold text-lg bg-gray-100">
+                                    <TableCell className="text-gray-900">TOTAL</TableCell>
+                                    <TableCell className="text-right text-gray-900">{selectedInvoice.total.toFixed(2)} €</TableCell>
                                 </TableRow>
                             </TableBody>
                         </Table>
@@ -290,11 +296,11 @@ export default function DocumentsPage() {
                 </section>
 
                 <section className="mt-8">
-                     <h3 className="font-semibold mb-2">Forma de pagament:</h3>
-                     <p>{selectedInvoice.paymentMethod}</p>
+                     <h3 className="font-semibold mb-2 text-gray-800">Forma de pagament:</h3>
+                     <p className="text-gray-700">{selectedInvoice.paymentMethod}</p>
                 </section>
 
-                <footer className="mt-12 pt-6 border-t text-center text-xs text-muted-foreground">
+                <footer className="mt-12 pt-6 border-t text-center text-xs text-gray-500">
                     <p>{LEGAL_NOTICE}</p>
                 </footer>
 
@@ -317,7 +323,7 @@ export default function DocumentsPage() {
                             <div className="flex justify-between items-center">
                                 <div>
                                     <CardTitle>Factura Nº {invoice.invoiceNumber}</CardTitle>
-                                    <CardDescription>Data: {new Date(invoice.date).toLocaleDateString('ca-ES')}</CardDescription>
+                                    <CardDescription>Data: {new Date(invoice.date.split('/').reverse().join('-')).toLocaleDateString('ca-ES')}</CardDescription>
                                 </div>
                                 <div className="text-right">
                                     <p className="font-bold text-2xl">{invoice.total.toFixed(2)} €</p>
